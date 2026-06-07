@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site';
+interface Props { title?: string; text?: string; }
+const {
+  title = 'Ai un spațiu în minte? Hai să-l croim împreună.',
+  text = 'Trimite-ne dimensiunile sau o poză și primești o estimare, fără obligații.',
+} = Astro.props;
+---
+
+<section class="py-8">
+  <div class="container-x">
+    <div class="relative overflow-hidden rounded-4xl bg-ink px-8 py-14 text-center md:px-16 md:py-20" data-reveal>
+      <div class="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-clay/20 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-oak/15 blur-3xl" aria-hidden="true"></div>
+      <h2 class="relative mx-auto max-w-2xl text-3xl font-semibold leading-tight text-bone sm:text-4xl">{title}</h2>
+      <p class="relative mx-auto mt-5 max-w-xl text-lg text-bone/70">{text}</p>
+      <div class="relative mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a href="/contact" class="btn bg-bone text-ink hover:bg-ash hover:-translate-y-0.5 hover:shadow-lift">Cere o ofertă</a>
+        <a href={`tel:${site.phoneHref}`} class="btn border border-bone/25 text-bone hover:bg-bone/10">{site.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>

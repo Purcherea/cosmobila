@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Pagină negăsită" path="/404">
+  <section class="container-x flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
+    <p class="text-6xl font-semibold text-clay">404</p>
+    <h1 class="mt-6 text-3xl font-semibold sm:text-4xl">Pagina nu există</h1>
+    <p class="mt-4 max-w-md text-mist">Se pare că linkul s-a rătăcit. Hai înapoi la lucrurile frumoase.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a href="/" class="btn-primary">Acasă</a>
+      <a href="/portofoliu" class="btn-ghost">Vezi portofoliul</a>
+    </div>
+  </section>
+</BaseLayout>

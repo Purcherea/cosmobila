@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Gallery from '../components/Gallery.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+
+<BaseLayout
+  title="Portofoliu"
+  path="/portofoliu"
+  description="Galerie de proiecte Cosmobila: bucătării, living, dressinguri și dormitoare la comandă, în design scandinav."
+>
+  <PageHeader
+    eyebrow="Portofoliu"
+    title="Spații reale, croite pe comandă."
+    lead="O selecție din proiectele noastre finalizate. Filtrează pe categorii și apasă pe orice imagine pentru a o vedea în detaliu."
+  />
+  <Gallery />
+  <CtaBand title="Îți place ce vezi? Hai să facem și spațiul tău." />
+</BaseLayout>

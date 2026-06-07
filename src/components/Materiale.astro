@@ -1,0 +1,66 @@
+---
+const features = [
+  {
+    title: 'Materiale premium',
+    body: 'PAL melaminat și MDF vopsit de la furnizori de top, blaturi care imită stejarul și frasinul, finisaje mate plăcute la atingere.',
+    icon: 'layers',
+  },
+  {
+    title: 'Feronerie silențioasă',
+    body: 'Balamale și glisiere cu amortizare (soft-close) de la branduri consacrate — sertare care se închid lin, an după an.',
+    icon: 'spark',
+  },
+  {
+    title: 'Croit milimetric',
+    body: 'Fiecare corp este măsurat și proiectat exact pe spațiul tău. Fără compromisuri, fără spații pierdute.',
+    icon: 'ruler',
+  },
+  {
+    title: 'Execuție impecabilă',
+    body: 'Debitare CNC, cant aplicat la cald și montaj atent — detalii curate care se văd în lumina de zi.',
+    icon: 'check',
+  },
+];
+
+const icons: Record<string, string> = {
+  layers: 'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
+  spark: 'M12 3v4m0 10v4m9-9h-4M7 12H3m13.5-6.5-2.8 2.8M9.3 14.7l-2.8 2.8m11 0-2.8-2.8M9.3 9.3 6.5 6.5',
+  ruler: 'M3 7h18v10H3zM7 7v3M11 7v5M15 7v3M19 7v5',
+  check: 'M20 6 9 17l-5-5',
+};
+---
+
+<section class="py-20 md:py-28">
+  <div class="container-x">
+    <div class="max-w-2xl">
+      <p class="eyebrow" data-reveal><span class="h-px w-8 bg-clay"></span>Materiale &amp; Calitate</p>
+      <h2 class="mt-5 text-3xl font-semibold leading-tight sm:text-4xl" data-reveal style="--reveal-delay:80ms">
+        Mobilier gândit să dureze și să placă în fiecare zi.
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-mist" data-reveal style="--reveal-delay:140ms">
+        Lucrăm cu materiale alese cu grijă și cu o execuție care se vede în detalii. De la prima schiță
+        până la montaj, totul este transparent și controlat.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        features.map((f, i) => (
+          <article
+            class="group rounded-3xl border border-ink/[0.07] bg-cream/60 p-7 transition-all duration-500 ease-gentle hover:-translate-y-1 hover:border-clay/30 hover:bg-cream hover:shadow-soft"
+            data-reveal
+            style={`--reveal-delay:${i * 90}ms`}
+          >
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-ash transition-colors group-hover:bg-clay group-hover:text-bone">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d={icons[f.icon]} />
+              </svg>
+            </div>
+            <h3 class="mt-6 text-lg font-semibold">{f.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-mist">{f.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

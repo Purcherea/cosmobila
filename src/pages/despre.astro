@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Proces from '../components/Proces.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const values = [
+  { title: 'Croit pe om, nu pe catalog', body: 'Pornim de la felul în care trăiești spațiul, nu de la un model standard. Fiecare proiect e unic.' },
+  { title: 'Onestitate în ofertă', body: 'Prețuri clare, materiale specificate, fără surprize pe parcurs. Știi exact pentru ce plătești.' },
+  { title: 'Atenție la detalii', body: 'Cantul, alinierea, jocul de uși — detaliile mici fac diferența între „mobilă” și mobilier de calitate.' },
+];
+---
+
+<BaseLayout
+  title="Despre & Proces"
+  path="/despre"
+  description="Povestea Future Furniture SRL (Cosmobila) și pașii transparenți de colaborare — de la idee la montaj."
+>
+  <PageHeader
+    eyebrow="Despre noi"
+    title="O echipă tânără care transformă spații în locuri."
+    lead={site.intro}
+  />
+
+  <!-- Poveste -->
+  <section class="py-20 md:py-24">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="order-2 lg:order-1" data-reveal>
+        <p class="eyebrow"><span class="h-px w-8 bg-clay"></span>Povestea noastră</p>
+        <div class="mt-6 space-y-5 text-lg leading-relaxed text-mist">
+          <p>
+            <strong class="font-semibold text-ink">Cosmobila</strong> s-a născut dintr-o convingere simplă:
+            mobilierul bun nu se cumpără de-a gata, se croiește. Sub umbrela
+            <strong class="font-semibold text-ink">{site.legalName}</strong>, proiectăm și producem
+            mobilier la comandă pentru case, apartamente și spații de business.
+          </p>
+          <p>
+            Lucrăm cu oameni care își doresc un spațiu pe gustul lor — funcțional, curat și cald.
+            Punem accent pe materiale alese cu grijă, pe finisaje naturale care imită stejarul și frasinul,
+            și pe o execuție în care detaliile contează.
+          </p>
+          <p>
+            De la prima discuție până la montaj, suntem alături de tine. Asta înseamnă, pentru noi,
+            mobilier „pe gustul tău”.
+          </p>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2" data-reveal style="--reveal-delay:120ms">
+        <div class="overflow-hidden rounded-4xl shadow-lift">
+          <img
+            src="/portofoliu/bucatarii/bucatarii-17.webp"
+            width="1600" height="1200"
+            loading="lazy" decoding="async"
+            alt="Bucătărie la comandă realizată de Cosmobila"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valori -->
+  <section class="bg-cream/50 py-20 md:py-24">
+    <div class="container-x">
+      <h2 class="max-w-xl text-3xl font-semibold leading-tight sm:text-4xl" data-reveal>Ce ne ghidează</h2>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          values.map((v, i) => (
+            <div class="rounded-3xl border border-ink/[0.07] bg-bone p-8" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+              <span class="text-sm font-semibold text-clay">0{i + 1}</span>
+              <h3 class="mt-3 text-xl font-semibold">{v.title}</h3>
+              <p class="mt-3 text-base leading-relaxed text-mist">{v.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Proces />
+  <CtaBand />
+</BaseLayout>

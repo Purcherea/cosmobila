@@ -1,0 +1,65 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="relative overflow-hidden">
+  <!-- accent ambiant, foarte subtil -->
+  <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-ash/30 blur-3xl" aria-hidden="true"></div>
+
+  <div class="container-x grid items-center gap-12 pb-16 pt-14 md:pb-24 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+    <div>
+      <p class="eyebrow" data-reveal>
+        <span class="h-px w-8 bg-clay"></span>
+        Mobilier la comandă · {site.address.country}
+      </p>
+
+      <h1 class="mt-6 text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl lg:text-6xl" data-reveal style="--reveal-delay:80ms">
+        Spații care<br /> <span class="text-clay">respiră</span> și locuiesc cu tine.
+      </h1>
+
+      <p class="mt-7 max-w-xl text-lg leading-relaxed text-mist" data-reveal style="--reveal-delay:160ms">
+        {site.intro} Proiectăm și producem bucătării, dressinguri și mobilier de living
+        croit milimetric pe spațiul și pe ritmul tău de viață.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-4" data-reveal style="--reveal-delay:240ms">
+        <a href="/contact" class="btn-primary">Cere o ofertă gratuită</a>
+        <a href="/portofoliu" class="btn-ghost">Vezi portofoliul</a>
+      </div>
+
+      <dl class="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-ink/10 pt-8" data-reveal style="--reveal-delay:320ms">
+        <div>
+          <dt class="text-2xl font-semibold text-ink">69+</dt>
+          <dd class="mt-1 text-xs leading-snug text-mist">proiecte finalizate</dd>
+        </div>
+        <div>
+          <dt class="text-2xl font-semibold text-ink">100%</dt>
+          <dd class="mt-1 text-xs leading-snug text-mist">croit pe comandă</dd>
+        </div>
+        <div>
+          <dt class="text-2xl font-semibold text-ink">4</dt>
+          <dd class="mt-1 text-xs leading-snug text-mist">tipuri de spații</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="relative" data-reveal style="--reveal-delay:200ms">
+      <div class="overflow-hidden rounded-4xl shadow-lift">
+        <img
+          src="/portofoliu/living/living-02.webp"
+          width="1600"
+          height="1200"
+          alt="Living luminos cu mobilier la comandă Cosmobila"
+          fetchpriority="high"
+          decoding="async"
+          class="aspect-[4/5] w-full animate-slow-zoom object-cover sm:aspect-[4/3] lg:aspect-[5/6]"
+        />
+      </div>
+      <!-- card flotant -->
+      <div class="absolute -bottom-6 -left-4 hidden rounded-2xl bg-bone/95 p-5 shadow-soft backdrop-blur sm:block">
+        <p class="text-xs uppercase tracking-[0.18em] text-mist">Stejar &amp; Frasin</p>
+        <p class="mt-1 text-sm font-medium text-ink">Texturi naturale, finisaje mate</p>
+      </div>
+    </div>
+  </div>
+</section>

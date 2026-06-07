@@ -1,0 +1,9 @@
+# Normalizează capetele de linie: LF în repo, indiferent de OS.
+* text=auto eol=lf
+
+# Fișiere binare — fără normalizare.
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.svg text eol=lf

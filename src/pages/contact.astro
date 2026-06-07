@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact"
+  path="/contact"
+  description="Contactează Cosmobila (Future Furniture SRL) pentru o ofertă de mobilier la comandă. Telefon, email, adresă și formular."
+>
+  <PageHeader
+    eyebrow="Contact"
+    title="Hai să vorbim despre proiectul tău."
+    lead="Scrie-ne prin formular, sună-ne sau trimite un email. Îți răspundem cu o estimare, fără obligații."
+  />
+
+  <section class="py-16 md:py-20">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
+      <!-- Formular -->
+      <div data-reveal>
+        <h2 class="text-2xl font-semibold">Cere o ofertă</h2>
+        <p class="mt-2 text-mist">Completează câmpurile de mai jos — durează un minut.</p>
+        <div class="mt-8">
+          <ContactForm />
+        </div>
+      </div>
+
+      <!-- Detalii contact -->
+      <aside class="space-y-6" data-reveal style="--reveal-delay:120ms">
+        <div class="rounded-3xl border border-ink/[0.07] bg-cream/60 p-7">
+          <h3 class="text-lg font-semibold">Date de contact</h3>
+          <ul class="mt-5 space-y-4 text-sm">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 text-clay">▢</span>
+              <div>
+                <p class="text-xs uppercase tracking-[0.16em] text-mist">Telefon</p>
+                <a href={`tel:${site.phoneHref}`} class="link-underline font-medium text-ink">{site.phone}</a>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 text-clay">▢</span>
+              <div>
+                <p class="text-xs uppercase tracking-[0.16em] text-mist">Email</p>
+                <a href={`mailto:${site.email}`} class="link-underline font-medium text-ink">{site.email}</a>
+              </div>
+            </li>
+            {site.address.street && (
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-clay">▢</span>
+                <div>
+                  <p class="text-xs uppercase tracking-[0.16em] text-mist">Adresă</p>
+                  <p class="font-medium text-ink">{site.address.street}<br />{site.address.postcode} {site.address.city}, {site.address.country}</p>
+                </div>
+              </li>
+            )}
+          </ul>
+          {
+            site.social.facebook && (
+              <a href={site.social.facebook} target="_blank" rel="noopener"
+                class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-clay link-underline">
+                Urmărește-ne pe Facebook
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7m0 0H8m9 0v9"/></svg>
+              </a>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Hartă (apare doar când există o adresă/embed configurat) -->
+  {site.address.street && (
+    <section class="pb-20">
+      <div class="container-x">
+        <div class="overflow-hidden rounded-4xl border border-ink/[0.07] shadow-soft" data-reveal>
+          <iframe
+            title="Locația Cosmobila pe Google Maps"
+            src={site.mapsEmbed}
+            width="100%"
+            height="440"
+            style="border:0; filter: grayscale(0.25) contrast(0.95);"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          />
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

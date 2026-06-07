@@ -1,0 +1,121 @@
+---
+import { site } from '../data/site';
+
+const links = [
+  { href: '/', label: 'Acasă' },
+  { href: '/portofoliu', label: 'Portofoliu' },
+  { href: '/despre', label: 'Despre & Proces' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-ink/[0.06] bg-bone/80 backdrop-blur-md transition-shadow duration-300"
+>
+  <nav class="container-x flex h-16 items-center justify-between md:h-20" aria-label="Navigare principală">
+    <a href="/" class="flex items-center gap-2.5 text-ink" aria-label={`${site.name} — acasă`}>
+      <svg viewBox="0 0 64 64" class="h-8 w-8" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#2B2823"></rect>
+        <g fill="none" stroke="#DCC9A8" stroke-width="3.2" stroke-linecap="round">
+          <rect x="16" y="15" width="32" height="34" rx="4"></rect>
+          <line x1="16" y1="32" x2="48" y2="32"></line>
+        </g>
+      </svg>
+      <span class="text-lg font-semibold tracking-tightest">Cosmobila</span>
+    </a>
+
+    <!-- Desktop -->
+    <ul class="hidden items-center gap-8 md:flex">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class:list={[
+                'link-underline text-sm font-medium transition-colors',
+                isActive(l.href) ? 'text-ink' : 'text-mist hover:text-ink',
+              ]}
+              aria-current={isActive(l.href) ? 'page' : undefined}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hidden md:block">
+      <a href="/contact" class="btn-primary !py-2.5 !px-5 text-sm">Cere o ofertă</a>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button
+      id="menu-toggle"
+      class="flex h-10 w-10 items-center justify-center rounded-full text-ink md:hidden"
+      aria-label="Deschide meniul"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-ink/[0.06] bg-bone md:hidden"
+  >
+    <ul class="container-x flex flex-col gap-1 py-4">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class:list={[
+                'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
+                isActive(l.href) ? 'bg-cream text-ink' : 'text-graphite hover:bg-cream',
+              ]}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="px-1 pt-2">
+        <a href="/contact" class="btn-primary w-full">Cere o ofertă</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  function initHeader() {
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const header = document.getElementById('site-header');
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden');
+        toggle.setAttribute('aria-expanded', String(!open));
+      });
+      menu.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', () => menu.classList.add('hidden'))
+      );
+    }
+    if (header) {
+      const onScroll = () =>
+        header.classList.toggle('shadow-soft', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  }
+  // astro:page-load se declanșează și la prima încărcare, și după fiecare
+  // navigare cu View Transitions — deci e suficient (evită dublarea handlerelor).
+  document.addEventListener('astro:page-load', initHeader);
+</script>

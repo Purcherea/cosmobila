@@ -1,0 +1,54 @@
+---
+// Selecție curată de proiecte reprezentative (din imaginile procesate).
+const featured = [
+  { src: '/portofoliu/bucatarii/bucatarii-03.webp', label: 'Bucătărie stejar &amp; alb', cat: 'Bucătării', span: 'lg:row-span-2' },
+  { src: '/portofoliu/living/living-08.webp', label: 'Perete TV cu frasin', cat: 'Living', span: '' },
+  { src: '/portofoliu/dormitoare/dormitoare-05.webp', label: 'Dormitor cald', cat: 'Dormitoare', span: '' },
+  { src: '/portofoliu/dressing/dressing-07.webp', label: 'Dressing pe comandă', cat: 'Dressing', span: '' },
+  { src: '/portofoliu/living/living-15.webp', label: 'Riflaj din lemn cu LED', cat: 'Living', span: 'lg:row-span-2' },
+  { src: '/portofoliu/bucatarii/bucatarii-07.webp', label: 'Bucătărie cu insulă', cat: 'Bucătării', span: '' },
+];
+---
+
+<section class="bg-cream/50 py-20 md:py-28">
+  <div class="container-x">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="eyebrow" data-reveal><span class="h-px w-8 bg-clay"></span>Cele mai apreciate proiecte</p>
+        <h2 class="mt-5 text-3xl font-semibold leading-tight sm:text-4xl" data-reveal style="--reveal-delay:80ms">
+          O parte din spațiile pe care le-am transformat.
+        </h2>
+      </div>
+      <a href="/portofoliu" class="btn-ghost shrink-0" data-reveal style="--reveal-delay:140ms">
+        Vezi tot portofoliul
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="mt-12 grid auto-rows-[220px] grid-cols-2 gap-4 sm:auto-rows-[260px] lg:grid-cols-3">
+      {
+        featured.map((p, i) => (
+          <a
+            href="/portofoliu"
+            class:list={['group relative overflow-hidden rounded-3xl shadow-soft', p.span]}
+            data-reveal
+            style={`--reveal-delay:${i * 70}ms`}
+          >
+            <img
+              src={p.src}
+              loading="lazy"
+              decoding="async"
+              alt={p.label.replace(/&amp;/g, '&')}
+              class="h-full w-full object-cover transition-transform duration-[1.2s] ease-gentle group-hover:scale-[1.06]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/0 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95"></div>
+            <div class="absolute inset-x-0 bottom-0 p-5">
+              <span class="text-[11px] uppercase tracking-[0.18em] text-bone/80">{p.cat}</span>
+              <p class="mt-0.5 text-base font-medium text-bone" set:html={p.label}></p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

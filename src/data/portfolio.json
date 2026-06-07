@@ -1,0 +1,574 @@
+{
+  "bucatarii": {
+    "label": "Bucătării",
+    "items": [
+      {
+        "id": "bucatarii-01",
+        "full": "/portofoliu/bucatarii/bucatarii-01.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-01-thumb.webp",
+        "width": 758,
+        "height": 1599,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 1"
+      },
+      {
+        "id": "bucatarii-02",
+        "full": "/portofoliu/bucatarii/bucatarii-02.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-02-thumb.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 2"
+      },
+      {
+        "id": "bucatarii-03",
+        "full": "/portofoliu/bucatarii/bucatarii-03.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-03-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 3"
+      },
+      {
+        "id": "bucatarii-04",
+        "full": "/portofoliu/bucatarii/bucatarii-04.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-04-thumb.webp",
+        "width": 1280,
+        "height": 1600,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 4"
+      },
+      {
+        "id": "bucatarii-05",
+        "full": "/portofoliu/bucatarii/bucatarii-05.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-05-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 5"
+      },
+      {
+        "id": "bucatarii-06",
+        "full": "/portofoliu/bucatarii/bucatarii-06.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-06-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 6"
+      },
+      {
+        "id": "bucatarii-07",
+        "full": "/portofoliu/bucatarii/bucatarii-07.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-07-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 7"
+      },
+      {
+        "id": "bucatarii-08",
+        "full": "/portofoliu/bucatarii/bucatarii-08.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-08-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 8"
+      },
+      {
+        "id": "bucatarii-09",
+        "full": "/portofoliu/bucatarii/bucatarii-09.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-09-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 9"
+      },
+      {
+        "id": "bucatarii-10",
+        "full": "/portofoliu/bucatarii/bucatarii-10.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-10-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 10"
+      },
+      {
+        "id": "bucatarii-11",
+        "full": "/portofoliu/bucatarii/bucatarii-11.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-11-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 11"
+      },
+      {
+        "id": "bucatarii-12",
+        "full": "/portofoliu/bucatarii/bucatarii-12.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-12-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 12"
+      },
+      {
+        "id": "bucatarii-13",
+        "full": "/portofoliu/bucatarii/bucatarii-13.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-13-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 13"
+      },
+      {
+        "id": "bucatarii-14",
+        "full": "/portofoliu/bucatarii/bucatarii-14.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-14-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 14"
+      },
+      {
+        "id": "bucatarii-15",
+        "full": "/portofoliu/bucatarii/bucatarii-15.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-15-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 15"
+      },
+      {
+        "id": "bucatarii-16",
+        "full": "/portofoliu/bucatarii/bucatarii-16.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-16-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 16"
+      },
+      {
+        "id": "bucatarii-17",
+        "full": "/portofoliu/bucatarii/bucatarii-17.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-17-thumb.webp",
+        "width": 1600,
+        "height": 956,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 17"
+      },
+      {
+        "id": "bucatarii-18",
+        "full": "/portofoliu/bucatarii/bucatarii-18.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-18-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 18"
+      },
+      {
+        "id": "bucatarii-19",
+        "full": "/portofoliu/bucatarii/bucatarii-19.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-19-thumb.webp",
+        "width": 1600,
+        "height": 967,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 19"
+      },
+      {
+        "id": "bucatarii-20",
+        "full": "/portofoliu/bucatarii/bucatarii-20.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-20-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 20"
+      },
+      {
+        "id": "bucatarii-21",
+        "full": "/portofoliu/bucatarii/bucatarii-21.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-21-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 21"
+      },
+      {
+        "id": "bucatarii-22",
+        "full": "/portofoliu/bucatarii/bucatarii-22.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-22-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 22"
+      },
+      {
+        "id": "bucatarii-23",
+        "full": "/portofoliu/bucatarii/bucatarii-23.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-23-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 23"
+      },
+      {
+        "id": "bucatarii-24",
+        "full": "/portofoliu/bucatarii/bucatarii-24.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-24-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 24"
+      },
+      {
+        "id": "bucatarii-25",
+        "full": "/portofoliu/bucatarii/bucatarii-25.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-25-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 25"
+      },
+      {
+        "id": "bucatarii-26",
+        "full": "/portofoliu/bucatarii/bucatarii-26.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-26-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 26"
+      },
+      {
+        "id": "bucatarii-27",
+        "full": "/portofoliu/bucatarii/bucatarii-27.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-27-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 27"
+      },
+      {
+        "id": "bucatarii-28",
+        "full": "/portofoliu/bucatarii/bucatarii-28.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-28-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 28"
+      },
+      {
+        "id": "bucatarii-29",
+        "full": "/portofoliu/bucatarii/bucatarii-29.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-29-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 29"
+      },
+      {
+        "id": "bucatarii-30",
+        "full": "/portofoliu/bucatarii/bucatarii-30.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-30-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 30"
+      },
+      {
+        "id": "bucatarii-31",
+        "full": "/portofoliu/bucatarii/bucatarii-31.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-31-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 31"
+      },
+      {
+        "id": "bucatarii-32",
+        "full": "/portofoliu/bucatarii/bucatarii-32.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-32-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 32"
+      },
+      {
+        "id": "bucatarii-33",
+        "full": "/portofoliu/bucatarii/bucatarii-33.webp",
+        "thumb": "/portofoliu/bucatarii/bucatarii-33-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Bucătărie la comandă Cosmobila — proiect 33"
+      }
+    ]
+  },
+  "living": {
+    "label": "Living",
+    "items": [
+      {
+        "id": "living-01",
+        "full": "/portofoliu/living/living-01.webp",
+        "thumb": "/portofoliu/living/living-01-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 1"
+      },
+      {
+        "id": "living-02",
+        "full": "/portofoliu/living/living-02.webp",
+        "thumb": "/portofoliu/living/living-02-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 2"
+      },
+      {
+        "id": "living-03",
+        "full": "/portofoliu/living/living-03.webp",
+        "thumb": "/portofoliu/living/living-03-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 3"
+      },
+      {
+        "id": "living-04",
+        "full": "/portofoliu/living/living-04.webp",
+        "thumb": "/portofoliu/living/living-04-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 4"
+      },
+      {
+        "id": "living-05",
+        "full": "/portofoliu/living/living-05.webp",
+        "thumb": "/portofoliu/living/living-05-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 5"
+      },
+      {
+        "id": "living-06",
+        "full": "/portofoliu/living/living-06.webp",
+        "thumb": "/portofoliu/living/living-06-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 6"
+      },
+      {
+        "id": "living-07",
+        "full": "/portofoliu/living/living-07.webp",
+        "thumb": "/portofoliu/living/living-07-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 7"
+      },
+      {
+        "id": "living-08",
+        "full": "/portofoliu/living/living-08.webp",
+        "thumb": "/portofoliu/living/living-08-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 8"
+      },
+      {
+        "id": "living-09",
+        "full": "/portofoliu/living/living-09.webp",
+        "thumb": "/portofoliu/living/living-09-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 9"
+      },
+      {
+        "id": "living-10",
+        "full": "/portofoliu/living/living-10.webp",
+        "thumb": "/portofoliu/living/living-10-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 10"
+      },
+      {
+        "id": "living-11",
+        "full": "/portofoliu/living/living-11.webp",
+        "thumb": "/portofoliu/living/living-11-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 11"
+      },
+      {
+        "id": "living-12",
+        "full": "/portofoliu/living/living-12.webp",
+        "thumb": "/portofoliu/living/living-12-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 12"
+      },
+      {
+        "id": "living-13",
+        "full": "/portofoliu/living/living-13.webp",
+        "thumb": "/portofoliu/living/living-13-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 13"
+      },
+      {
+        "id": "living-14",
+        "full": "/portofoliu/living/living-14.webp",
+        "thumb": "/portofoliu/living/living-14-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 14"
+      },
+      {
+        "id": "living-15",
+        "full": "/portofoliu/living/living-15.webp",
+        "thumb": "/portofoliu/living/living-15-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 15"
+      },
+      {
+        "id": "living-16",
+        "full": "/portofoliu/living/living-16.webp",
+        "thumb": "/portofoliu/living/living-16-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier living la comandă Cosmobila — proiect 16"
+      }
+    ]
+  },
+  "dressing": {
+    "label": "Dressing & Dulapuri",
+    "items": [
+      {
+        "id": "dressing-01",
+        "full": "/portofoliu/dressing/dressing-01.webp",
+        "thumb": "/portofoliu/dressing/dressing-01-thumb.webp",
+        "width": 720,
+        "height": 960,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 1"
+      },
+      {
+        "id": "dressing-02",
+        "full": "/portofoliu/dressing/dressing-02.webp",
+        "thumb": "/portofoliu/dressing/dressing-02-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 2"
+      },
+      {
+        "id": "dressing-03",
+        "full": "/portofoliu/dressing/dressing-03.webp",
+        "thumb": "/portofoliu/dressing/dressing-03-thumb.webp",
+        "width": 1080,
+        "height": 1349,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 3"
+      },
+      {
+        "id": "dressing-04",
+        "full": "/portofoliu/dressing/dressing-04.webp",
+        "thumb": "/portofoliu/dressing/dressing-04-thumb.webp",
+        "width": 1200,
+        "height": 1500,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 4"
+      },
+      {
+        "id": "dressing-05",
+        "full": "/portofoliu/dressing/dressing-05.webp",
+        "thumb": "/portofoliu/dressing/dressing-05-thumb.webp",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 5"
+      },
+      {
+        "id": "dressing-06",
+        "full": "/portofoliu/dressing/dressing-06.webp",
+        "thumb": "/portofoliu/dressing/dressing-06-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 6"
+      },
+      {
+        "id": "dressing-07",
+        "full": "/portofoliu/dressing/dressing-07.webp",
+        "thumb": "/portofoliu/dressing/dressing-07-thumb.webp",
+        "width": 736,
+        "height": 1000,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 7"
+      },
+      {
+        "id": "dressing-08",
+        "full": "/portofoliu/dressing/dressing-08.webp",
+        "thumb": "/portofoliu/dressing/dressing-08-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 8"
+      },
+      {
+        "id": "dressing-09",
+        "full": "/portofoliu/dressing/dressing-09.webp",
+        "thumb": "/portofoliu/dressing/dressing-09-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 9"
+      },
+      {
+        "id": "dressing-10",
+        "full": "/portofoliu/dressing/dressing-10.webp",
+        "thumb": "/portofoliu/dressing/dressing-10-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 10"
+      },
+      {
+        "id": "dressing-11",
+        "full": "/portofoliu/dressing/dressing-11.webp",
+        "thumb": "/portofoliu/dressing/dressing-11-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 11"
+      },
+      {
+        "id": "dressing-12",
+        "full": "/portofoliu/dressing/dressing-12.webp",
+        "thumb": "/portofoliu/dressing/dressing-12-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 12"
+      },
+      {
+        "id": "dressing-13",
+        "full": "/portofoliu/dressing/dressing-13.webp",
+        "thumb": "/portofoliu/dressing/dressing-13-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Dressing și dulap la comandă Cosmobila — proiect 13"
+      }
+    ]
+  },
+  "dormitoare": {
+    "label": "Dormitoare",
+    "items": [
+      {
+        "id": "dormitoare-01",
+        "full": "/portofoliu/dormitoare/dormitoare-01.webp",
+        "thumb": "/portofoliu/dormitoare/dormitoare-01-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Mobilier dormitor la comandă Cosmobila — proiect 1"
+      },
+      {
+        "id": "dormitoare-02",
+        "full": "/portofoliu/dormitoare/dormitoare-02.webp",
+        "thumb": "/portofoliu/dormitoare/dormitoare-02-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier dormitor la comandă Cosmobila — proiect 2"
+      },
+      {
+        "id": "dormitoare-03",
+        "full": "/portofoliu/dormitoare/dormitoare-03.webp",
+        "thumb": "/portofoliu/dormitoare/dormitoare-03-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Mobilier dormitor la comandă Cosmobila — proiect 3"
+      },
+      {
+        "id": "dormitoare-04",
+        "full": "/portofoliu/dormitoare/dormitoare-04.webp",
+        "thumb": "/portofoliu/dormitoare/dormitoare-04-thumb.webp",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Mobilier dormitor la comandă Cosmobila — proiect 4"
+      },
+      {
+        "id": "dormitoare-05",
+        "full": "/portofoliu/dormitoare/dormitoare-05.webp",
+        "thumb": "/portofoliu/dormitoare/dormitoare-05-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier dormitor la comandă Cosmobila — proiect 5"
+      },
+      {
+        "id": "dormitoare-06",
+        "full": "/portofoliu/dormitoare/dormitoare-06.webp",
+        "thumb": "/portofoliu/dormitoare/dormitoare-06-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier dormitor la comandă Cosmobila — proiect 6"
+      },
+      {
+        "id": "dormitoare-07",
+        "full": "/portofoliu/dormitoare/dormitoare-07.webp",
+        "thumb": "/portofoliu/dormitoare/dormitoare-07-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Mobilier dormitor la comandă Cosmobila — proiect 7"
+      }
+    ]
+  }
+}

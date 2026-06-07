@@ -1,0 +1,38 @@
+---
+const steps = [
+  { n: '01', title: 'Discuție & idee', body: 'Ne spui cum arată spațiul și cum vrei să-l folosești. Stabilim împreună stilul, bugetul orientativ și prioritățile.' },
+  { n: '02', title: 'Măsurători la fața locului', body: 'Venim, măsurăm milimetric și notăm fiecare detaliu — prize, țevi, denivelări. Nimic nu e lăsat la întâmplare.' },
+  { n: '03', title: 'Proiect 3D & ofertă', body: 'Primești un randari 3D realist și o ofertă clară, detaliată pe materiale și feronerie. Ajustăm până ești 100% mulțumit.' },
+  { n: '04', title: 'Producție', body: 'Debităm și asamblăm în atelier, cu materiale alese împreună. Te ținem la curent cu fiecare etapă.' },
+  { n: '05', title: 'Montaj & predare', body: 'Montăm curat și rapid, verificăm fiecare sertar și balama, și lăsăm spațiul gata de folosit.' },
+];
+---
+
+<section class="py-20 md:py-28">
+  <div class="container-x">
+    <div class="max-w-2xl">
+      <p class="eyebrow" data-reveal><span class="h-px w-8 bg-clay"></span>Procesul nostru</p>
+      <h2 class="mt-5 text-3xl font-semibold leading-tight sm:text-4xl" data-reveal style="--reveal-delay:80ms">
+        Transparent, de la prima schiță până la montaj.
+      </h2>
+    </div>
+
+    <ol class="mt-14 space-y-px">
+      {
+        steps.map((s, i) => (
+          <li
+            class="group grid gap-4 border-t border-ink/10 py-8 transition-colors duration-300 hover:bg-cream/50 sm:grid-cols-[auto_1fr] sm:gap-10 sm:px-4"
+            data-reveal
+            style={`--reveal-delay:${i * 70}ms`}
+          >
+            <span class="text-2xl font-semibold text-clay sm:text-3xl">{s.n}</span>
+            <div class="sm:flex sm:items-baseline sm:gap-10">
+              <h3 class="text-xl font-semibold sm:w-72 sm:shrink-0">{s.title}</h3>
+              <p class="mt-2 text-base leading-relaxed text-mist sm:mt-0">{s.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

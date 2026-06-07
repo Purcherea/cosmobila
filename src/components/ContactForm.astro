@@ -1,0 +1,117 @@
+---
+import { site } from '../data/site';
+---
+
+<form id="contact-form" class="space-y-5">
+  <!-- Web3Forms -->
+  <input type="hidden" name="access_key" value={site.web3formsKey} />
+  <input type="hidden" name="subject" value="Cerere ofertă — cosmobila.ro" />
+  <input type="hidden" name="from_name" value="Website Cosmobila" />
+  <!-- Honeypot anti-spam -->
+  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="name" class="mb-1.5 block text-sm font-medium text-graphite">Nume</label>
+      <input id="name" name="name" type="text" required autocomplete="name"
+        class="w-full rounded-xl border border-ink/15 bg-bone px-4 py-3 text-sm text-ink placeholder:text-stone focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/30"
+        placeholder="Numele tău" />
+    </div>
+    <div>
+      <label for="phone" class="mb-1.5 block text-sm font-medium text-graphite">Telefon</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel"
+        class="w-full rounded-xl border border-ink/15 bg-bone px-4 py-3 text-sm text-ink placeholder:text-stone focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/30"
+        placeholder="07XX XXX XXX" />
+    </div>
+  </div>
+
+  <div>
+    <label for="email" class="mb-1.5 block text-sm font-medium text-graphite">Email</label>
+    <input id="email" name="email" type="email" required autocomplete="email"
+      class="w-full rounded-xl border border-ink/15 bg-bone px-4 py-3 text-sm text-ink placeholder:text-stone focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/30"
+      placeholder="email@exemplu.ro" />
+  </div>
+
+  <div>
+    <label for="tip" class="mb-1.5 block text-sm font-medium text-graphite">Tip proiect</label>
+    <select id="tip" name="tip_proiect"
+      class="w-full rounded-xl border border-ink/15 bg-bone px-4 py-3 text-sm text-ink focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/30">
+      <option>Bucătărie</option>
+      <option>Dressing / Dulap</option>
+      <option>Living</option>
+      <option>Dormitor</option>
+      <option>Mobilier comercial / birou</option>
+      <option>Altceva</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="message" class="mb-1.5 block text-sm font-medium text-graphite">Mesaj</label>
+    <textarea id="message" name="message" rows="5" required
+      class="w-full resize-y rounded-xl border border-ink/15 bg-bone px-4 py-3 text-sm text-ink placeholder:text-stone focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/30"
+      placeholder="Spune-ne pe scurt despre spațiu, dimensiuni aproximative și ce ți-ai dori..."></textarea>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-4 pt-1">
+    <button type="submit" id="contact-submit" class="btn-primary">
+      <span class="label">Trimite cererea</span>
+      <svg class="spinner hidden h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg>
+    </button>
+    <p class="text-xs text-mist">Răspundem de obicei în aceeași zi lucrătoare.</p>
+  </div>
+
+  <p id="form-status" class="hidden rounded-xl px-4 py-3 text-sm" role="status"></p>
+</form>
+
+<script>
+  function initContactForm() {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    if (!form) return;
+    const status = document.getElementById('form-status')!;
+    const btn = document.getElementById('contact-submit')!;
+    const label = btn.querySelector('.label')!;
+    const spinner = btn.querySelector('.spinner')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const key = (form.elements.namedItem('access_key') as HTMLInputElement)?.value;
+      status.className = 'hidden rounded-xl px-4 py-3 text-sm';
+
+      if (!key || key.startsWith('YOUR_')) {
+        status.className = 'rounded-xl bg-clay/15 px-4 py-3 text-sm text-graphite';
+        status.textContent =
+          '⚠ Formularul nu este încă activat: adaugă cheia Web3Forms în src/data/site.ts.';
+        return;
+      }
+
+      spinner.classList.remove('hidden');
+      label.textContent = 'Se trimite...';
+      (btn as HTMLButtonElement).disabled = true;
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const data = await res.json();
+        if (data.success) {
+          status.className = 'rounded-xl bg-oak/15 px-4 py-3 text-sm text-graphite';
+          status.textContent = '✓ Mulțumim! Mesajul a fost trimis. Revenim cât de curând.';
+          form.reset();
+        } else {
+          throw new Error(data.message || 'Eroare');
+        }
+      } catch (err) {
+        status.className = 'rounded-xl bg-clay/15 px-4 py-3 text-sm text-graphite';
+        status.textContent =
+          '✗ Ceva n-a mers. Încearcă din nou sau scrie-ne direct pe email.';
+      } finally {
+        spinner.classList.add('hidden');
+        label.textContent = 'Trimite cererea';
+        (btn as HTMLButtonElement).disabled = false;
+      }
+    });
+  }
+  document.addEventListener('astro:page-load', initContactForm);
+</script>

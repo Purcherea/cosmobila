@@ -1,0 +1,201 @@
+---
+import portfolio from '../data/portfolio.json';
+
+// Construiește lista plată + ordinea filtrelor.
+type Item = { id: string; full: string; thumb: string; width: number; height: number; alt: string };
+type Cat = { label: string; items: Item[] };
+const data = portfolio as Record<string, Cat>;
+
+const order = ['bucatarii', 'living', 'dressing', 'dormitoare'];
+const cats = order.filter((k) => data[k]).map((k) => ({ key: k, ...data[k] }));
+const total = cats.reduce((n, c) => n + c.items.length, 0);
+
+// Imagini intercalate pe categorii pentru un mozaic echilibrat la "Toate".
+const all: (Item & { key: string; label: string })[] = [];
+let added = true;
+let idx = 0;
+while (added) {
+  added = false;
+  for (const c of cats) {
+    if (c.items[idx]) {
+      all.push({ ...c.items[idx], key: c.key, label: c.label });
+      added = true;
+    }
+  }
+  idx++;
+}
+---
+
+<section class="pb-16 pt-6">
+  <div class="container-x">
+    <!-- Filtre -->
+    <div class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filtrează portofoliul" data-reveal>
+      <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+        Toate <span class="opacity-50">{total}</span>
+      </button>
+      {
+        cats.map((c) => (
+          <button class="filter-btn" data-filter={c.key} role="tab" aria-selected="false">
+            {c.label} <span class="opacity-50">{c.items.length}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Mozaic (masonry prin CSS columns) -->
+    <div id="gallery" class="mt-10 gap-4 [column-fill:_balance] sm:columns-2 lg:columns-3 [&>*]:mb-4">
+      {
+        all.map((it, i) => (
+          <button
+            type="button"
+            class="gallery-item group block w-full overflow-hidden rounded-2xl bg-cream shadow-soft"
+            data-cat={it.key}
+            data-full={it.full}
+            data-alt={it.alt}
+            data-index={i}
+            data-reveal
+            style={`--reveal-delay:${(i % 9) * 60}ms`}
+            aria-label={`Deschide imaginea: ${it.alt}`}
+          >
+            <img
+              src={it.thumb}
+              width={it.width}
+              height={it.height}
+              loading="lazy"
+              decoding="async"
+              alt={it.alt}
+              class="w-full object-cover transition-transform duration-[1.2s] ease-gentle group-hover:scale-[1.05]"
+            />
+          </button>
+        ))
+      }
+    </div>
+
+    <p id="gallery-empty" class="hidden py-16 text-center text-mist">Nicio imagine în această categorie.</p>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div
+  id="lightbox"
+  class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink/92 p-4 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Vizualizare imagine"
+>
+  <button id="lb-close" class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-bone/10 text-bone transition-colors hover:bg-bone/20" aria-label="Închide">
+    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <button id="lb-prev" class="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-bone/10 text-bone transition-colors hover:bg-bone/20 sm:left-6" aria-label="Imaginea anterioară">
+    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <button id="lb-next" class="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-bone/10 text-bone transition-colors hover:bg-bone/20 sm:right-6" aria-label="Imaginea următoare">
+    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <figure class="flex max-h-full max-w-5xl flex-col items-center">
+    <img id="lb-img" src="" alt="" class="max-h-[82vh] w-auto rounded-xl object-contain shadow-lift" />
+    <figcaption id="lb-cap" class="mt-4 text-sm text-bone/70"></figcaption>
+  </figure>
+</div>
+
+<style>
+  .filter-btn {
+    border-radius: 9999px;
+    border: 1px solid rgb(43 40 35 / 0.12);
+    padding: 0.6rem 1.15rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #796f5e;
+    background: transparent;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .filter-btn:hover { color: #2b2823; border-color: rgb(43 40 35 / 0.35); }
+  .filter-btn.is-active { background: #2b2823; color: #faf8f3; border-color: #2b2823; }
+</style>
+
+<script>
+  function initGallery() {
+    const grid = document.getElementById('gallery');
+    if (!grid) return;
+    const items = Array.from(grid.querySelectorAll<HTMLElement>('.gallery-item'));
+    const filterBtns = Array.from(document.querySelectorAll<HTMLElement>('.filter-btn'));
+    const empty = document.getElementById('gallery-empty');
+
+    // ---- Filtrare ----
+    let current = 'all';
+    function applyFilter(cat: string) {
+      current = cat;
+      let visible = 0;
+      items.forEach((el) => {
+        const show = cat === 'all' || el.dataset.cat === cat;
+        el.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      empty?.classList.toggle('hidden', visible > 0);
+      filterBtns.forEach((b) => {
+        const active = b.dataset.filter === cat;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+    }
+    filterBtns.forEach((b) =>
+      b.addEventListener('click', () => applyFilter(b.dataset.filter || 'all'))
+    );
+
+    // ---- Lightbox ----
+    const lb = document.getElementById('lightbox')!;
+    const lbImg = document.getElementById('lb-img') as HTMLImageElement;
+    const lbCap = document.getElementById('lb-cap')!;
+    let pos = 0;
+
+    const shownItems = () =>
+      items.filter((el) => el.style.display !== 'none');
+
+    function open(el: HTMLElement) {
+      const list = shownItems();
+      pos = list.indexOf(el);
+      render();
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function render() {
+      const list = shownItems();
+      const el = list[pos];
+      if (!el) return;
+      lbImg.src = el.dataset.full || '';
+      lbImg.alt = el.dataset.alt || '';
+      lbCap.textContent = el.dataset.alt || '';
+    }
+    function close() {
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      lbImg.src = '';
+      document.body.style.overflow = '';
+    }
+    function step(d: number) {
+      const list = shownItems();
+      pos = (pos + d + list.length) % list.length;
+      render();
+    }
+
+    items.forEach((el) => el.addEventListener('click', () => open(el)));
+    document.getElementById('lb-close')?.addEventListener('click', close);
+    document.getElementById('lb-next')?.addEventListener('click', () => step(1));
+    document.getElementById('lb-prev')?.addEventListener('click', () => step(-1));
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    });
+
+    // Filtru inițial din hash (ex. /portofoliu#living)
+    const hash = location.hash.replace('#', '');
+    if (hash && filterBtns.some((b) => b.dataset.filter === hash)) applyFilter(hash);
+  }
+  document.addEventListener('astro:page-load', initGallery);
+</script>
